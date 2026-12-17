@@ -4,12 +4,12 @@
     <div class="space-y-6">
         <div>
             <a
-                href="{{ route('staff.tickets.show', $ticket) }}"
-                class="inline-flex min-h-11 items-center rounded-md px-1 text-sm font-medium text-stone-700 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900"
+                href="{{ route('staff.tickets.index') }}"
+                class="inline-flex min-h-11 items-center justify-center rounded-md border border-stone-400 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900"
             >
-                Kembali ke Detail Tiket
+                Kembali ke Daftar Tiket
             </a>
-            <h1 class="mt-2 text-2xl font-semibold tracking-tight text-stone-900">Edit Tiket</h1>
+            <h1 class="mt-4 text-2xl font-semibold tracking-tight text-stone-900">Edit Tiket</h1>
             <p class="mt-1 text-sm leading-6 text-stone-700">
                 Perbarui judul, prioritas, atau deskripsi selama tiket masih berstatus Open.
             </p>
@@ -26,7 +26,7 @@
                 @include('staff.tickets._form', [
                     'ticket' => $ticket,
                     'submitLabel' => 'Simpan Perubahan',
-                    'cancelUrl' => route('staff.tickets.show', $ticket),
+                    'cancelUrl' => route('staff.tickets.index'),
                 ])
             </form>
         </section>
