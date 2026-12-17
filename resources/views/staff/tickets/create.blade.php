@@ -1,0 +1,32 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="space-y-6">
+        <div>
+            <a
+                href="{{ route('staff.tickets.index') }}"
+                class="inline-flex min-h-11 items-center rounded-md px-1 text-sm font-medium text-stone-700 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900"
+            >
+                Kembali ke Daftar Tiket
+            </a>
+            <h1 class="mt-2 text-2xl font-semibold tracking-tight text-stone-900">Buat Tiket Baru</h1>
+            <p class="mt-1 text-sm leading-6 text-stone-700">
+                Tiket baru akan masuk dengan status Open untuk ditinjau oleh tim IT.
+            </p>
+        </div>
+
+        <section class="rounded-lg border border-stone-300 bg-white p-5 shadow-sm sm:p-6">
+            <form
+                method="POST"
+                action="{{ route('staff.tickets.store') }}"
+                onsubmit="const btn = this.querySelector('[type=submit]'); if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }"
+            >
+                @csrf
+                @include('staff.tickets._form', [
+                    'submitLabel' => 'Simpan Tiket',
+                    'cancelUrl' => route('staff.tickets.index'),
+                ])
+            </form>
+        </section>
+    </div>
+@endsection
